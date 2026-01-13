@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pitch | Selling to Affluent Clients</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #C9A962; --gold-light: #E8D5A3; --charcoal: #1A1A1A; --charcoal-light: #2D2D2D; --cream: #F7F5F0; --cream-dark: #EBE8E1; --text-primary: #1A1A1A; --text-secondary: #5A5A5A; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Raleway', sans-serif; background-color: var(--cream); color: var(--text-primary); line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 500; }
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(247, 245, 240, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201, 169, 98, 0.2); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--charcoal); text-decoration: none; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s ease; padding: 0.5rem 0; display: block; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .nav-cta { background: var(--charcoal); color: var(--cream) !important; padding: 0.75rem 1.5rem !important; border-radius: 2px; }
+        .nav-cta:hover { background: var(--gold) !important; color: var(--charcoal) !important; }
+        .hero { min-height: 50vh; display: flex; align-items: center; padding: 10rem 4rem 4rem; background: var(--charcoal); position: relative; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(201, 169, 98, 0.15) 0%, transparent 60%); }
+        .hero-content { max-width: 700px; position: relative; z-index: 2; animation: fadeInUp 1s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-label { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; padding: 0.5rem 1rem; border: 1px solid var(--gold); }
+        .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1rem; color: var(--cream); }
+        .hero h1 em { font-style: italic; color: var(--gold); }
+        .hero-intro { font-size: 1.1rem; color: rgba(247, 245, 240, 0.7); }
+        .main-content { padding: 5rem 4rem; max-width: 900px; margin: 0 auto; }
+        .content-section { margin-bottom: 4rem; }
+        .content-section h2 { font-size: 1.75rem; color: var(--charcoal); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gold); }
+        .content-section h3 { font-size: 1.25rem; color: var(--charcoal); margin: 2rem 0 1rem; }
+        .content-section p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.05rem; }
+        .highlight-box { background: var(--charcoal); padding: 2.5rem; margin: 2rem 0; position: relative; }
+        .highlight-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
+        .highlight-box p { color: var(--cream); margin-bottom: 0; font-size: 1.1rem; font-style: italic; }
+        .highlight-box .attribution { color: var(--gold); font-size: 0.85rem; margin-top: 1rem; font-style: normal; text-transform: uppercase; letter-spacing: 0.1em; }
+        
+        /* Framework Grid */
+        .framework-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 2rem 0; }
+        .framework-card { background: white; border: 1px solid rgba(201, 169, 98, 0.2); padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .framework-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); opacity: 0; transition: opacity 0.3s ease; }
+        .framework-card:hover { box-shadow: 0 15px 40px rgba(26, 26, 26, 0.1); border-color: rgba(201, 169, 98, 0.4); }
+        .framework-card:hover::before { opacity: 1; }
+        .framework-label { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); opacity: 0.4; margin-bottom: 0.25rem; }
+        .framework-card h4 { font-size: 1.1rem; color: var(--charcoal); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .framework-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0; }
+
+        /* Case Study */
+        .case-study { background: var(--cream-dark); padding: 2.5rem; margin: 2rem 0; border-left: 4px solid var(--gold); }
+        .case-study h4 { font-size: 1rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+        .case-study p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+        .case-study p:last-child { margin-bottom: 0; }
+        .case-study .result { font-weight: 600; color: var(--charcoal); }
+
+        /* Pro Tip */
+        .pro-tip { background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%); padding: 2rem; margin: 2rem 0; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
+        .pro-tip-icon { width: 48px; height: 48px; background: rgba(201, 169, 98, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); }
+        .pro-tip h4 { color: var(--gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .pro-tip p { color: rgba(247, 245, 240, 0.8); font-size: 0.95rem; margin-bottom: 0; }
+
+        .checklist { background: var(--cream-dark); padding: 2rem; margin: 2rem 0; }
+        .checklist h4 { font-size: 1rem; color: var(--charcoal); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .checklist ul { list-style: none; }
+        .checklist li { display: flex; align-items: flex-start; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(201, 169, 98, 0.15); color: var(--text-secondary); }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist li svg { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+
+        .module-nav { display: flex; justify-content: space-between; padding: 3rem 0; border-top: 1px solid rgba(201, 169, 98, 0.2); margin-top: 4rem; }
+        .nav-button { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--charcoal); transition: color 0.3s ease; }
+        .nav-button:hover { color: var(--gold); }
+        .nav-button svg { width: 24px; height: 24px; }
+        .nav-button-text { display: flex; flex-direction: column; }
+        .nav-button-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); }
+        .nav-button-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+        .nav-button.next { text-align: right; }
+        .nav-button.next .nav-button-text { align-items: flex-end; }
+        .footer { background: var(--charcoal); color: var(--cream); padding: 4rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; }
+        .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; }
+        .footer-brand h3 span { color: var(--gold); }
+        .footer-brand p { color: rgba(247, 245, 240, 0.6); font-size: 0.9rem; line-height: 1.8; }
+        .footer-column h4 { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; color: var(--gold); }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.75rem; }
+        .footer-column a { color: rgba(247, 245, 240, 0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+        .footer-column a:hover { color: var(--gold); }
+        .footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(201, 169, 98, 0.2); text-align: center; font-size: 0.8rem; color: rgba(247, 245, 240, 0.5); }
+        @media (max-width: 1024px) { .header { padding: 1rem 2rem; } .hero { padding: 8rem 2rem 3rem; } .main-content { padding: 3rem 2rem; } .framework-grid { grid-template-columns: 1fr; } .pro-tip { grid-template-columns: 1fr; } .footer-content { grid-template-columns: 1fr; gap: 2rem; } }
+        @media (max-width: 768px) { .nav-links { display: none; } .module-nav { flex-direction: column; gap: 2rem; } .nav-button.next { text-align: left; } .nav-button.next .nav-button-text { align-items: flex-start; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Learning <span>Hub</span></a>
+        <nav><ul class="nav-links">
+            <li><a href="the-pitch.html" class="active">The Pitch</a></li>
+            <li><a href="contextual-adjacency.html">Context</a></li>
+            <li><a href="land-and-expand.html">Land & Expand</a></li>
+            <li><a href="index.html" class="nav-cta">All Modules</a></li>
+        </ul></nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">Module 01</span>
+            <h1>The <em>Pitch</em></h1>
+            <p class="hero-intro">You cannot show up in affluent environments if you don't know what you're selling or can't communicate its value. Master the six-element pitch that gets delivered in under 45 seconds.</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="content-section">
+            <h2>Understanding the Affluent Mindset</h2>
+            <p>Rich people have all the same problems that normal people have—but at a much bigger scale. They might have problems with their family, with their fitness, with their business. All of those problems are compounded by the fact that they're operating at scale.</p>
+            <p>The big difference? A rich person has way more money to solve their problems. A typical wealthy person might have a personal staff of four or five people, an executive team of 15 people, and an extended team of 150 people. All of that creates complexity, problems, and opportunities for you to offer solutions.</p>
+            <div class="highlight-box">
+                <p>"One rich person has 15 times the budget of the average person. The top 10% of people have 60% of the total budget to spend—which means the majority of available capital in your industry is concentrated in the hands of a few."</p>
+                <div class="attribution">— Key Insight</div>
+            </div>
+            <p>The mass market is 90% of people who only have 40% of the budget—and that's coming down, not going up. We want to sell to the luxury market, to the affluent niche.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Real-World Transformations</h2>
+            
+            <div class="case-study">
+                <h4>Case Study: Health & Safety Consultant</h4>
+                <p>Ray Gray was talking to anyone and everyone who had an office or sports center about health and safety. His day rate was about $2,000. Then he applied these strategies to move into the top end of his market.</p>
+                <p>He identified that the top end was a particular type of food processing—they had big budgets because of dangerous work environments and big problems that needed solving. He ran workshops with well-known companies, gave amazing books and materials.</p>
+                <p class="result">Result: Day rate went from $2K to $20K. Typical client spending went from $20,000 to $400,000. The business exploded.</p>
+            </div>
+
+            <div class="case-study">
+                <h4>Case Study: Property Sourcing Specialist</h4>
+                <p>A client in Sydney would source property investments for anyone who wanted to buy but didn't have the time or expertise. Then he made himself exclusively for people who worked for the Big Four accounting firms at Director level or above.</p>
+                <p>He got rid of all case studies and testimonials except those from Big Four firms. He started running introduction workshops at cafes across the road from the Big Four offices.</p>
+                <p class="result">Result: He could set a rule requiring a three-year journey to buy at least six investment properties. Bigger deals, bigger commitments, massively transformed business.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>The Six-Element Pitch Framework</h2>
+            <p>A powerful pitch—we call it a social pitch or hook pitch—has six elements. All of this can be done in under 45 seconds:</p>
+            
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <div class="framework-label">N</div>
+                    <h4>Name</h4>
+                    <p>What is your name and your business name, or your name and your product/service name? Wealthy people meet a hundred people a month—you need to remind them who you are and where you're from.</p>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-label">S</div>
+                    <h4>Same</h4>
+                    <p>A simple, easy-to-understand definition of what you do so they're not confused and understand directionally what you do. Example: "I run a software company called ScoreApp.com. We do AI-generated marketing campaigns for small businesses."</p>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-label">F</div>
+                    <h4>Fame</h4>
+                    <p>What sets you apart, makes you different, or who do you have in common that makes you instantly more trusted? "We've got 9,000 customers in 150 countries." "I met you through mutual contact at Coutts Bank." "We've won awards." "One of our investors is..."</p>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-label">P</div>
+                    <h4>Pain</h4>
+                    <p>Describe the frustration or pain you first noticed in the world. "Most small businesses really struggle to generate leads. They massively struggle to run performance marketing campaigns, and if they could do that, their business would benefit massively."</p>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-label">A</div>
+                    <h4>Aim</h4>
+                    <p>What you do to solve the pain. "We've created a platform that allows small businesses to set up a hyper-targeted performance marketing campaign in under 30 minutes."</p>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-label">G</div>
+                    <h4>Game</h4>
+                    <p>What is the big picture of what you're doing? "For me personally, I really care about entrepreneurs. I want to see entrepreneurs standing out, scaling up, and solving big, meaningful problems in the world."</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p>"In my experience, rich people really respect people who've got a well-thought-through pitch. They love it. I've had the opportunity to meet dozens of billionaires, senior decision makers, executives, CEOs, and big investors who write big checks. All of them love a well-thought-through pitch."</p>
+                <div class="attribution">— From Experience</div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>The Permission Technique</h2>
+            <p>The way to deliver your pitch is to always ask permission first. This normally gets a smile, a positive reaction, and cuts straight to the point. Rich people value their time and love people who get to the point.</p>
+            
+            <div class="pro-tip">
+                <div class="pro-tip-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div>
+                    <h4>What to Say</h4>
+                    <p>"I know a lot about you because I've done my research. Would it be okay if I share 30 seconds to a minute about what I'm up to in the world at the moment?"</p>
+                    <p style="margin-top: 0.75rem;">Or: "I know you get pitched a lot and I don't want to be that guy who gives you a pitch. Would it be okay if I share a 30-second version of my pitch so you know what I do?"</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Action Items</h2>
+            <div class="checklist">
+                <h4>Weekly Implementation</h4>
+                <ul>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Write out your complete Name-Same-Fame-Pain-Aim-Game pitch</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Time yourself—can you deliver it in under 45 seconds?</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Practice the permission technique before every pitch</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Identify 3-5 "Fame" elements you can rotate based on who you're meeting</span></li>
+                </ul>
+            </div>
+            <div class="checklist">
+                <h4>Monthly Review</h4>
+                <ul>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Update your Fame elements with new wins, awards, or connections</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Refine your Pain description based on client feedback</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Test different versions of your Game (big picture) to see what resonates</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <nav class="module-nav">
+            <a href="index.html" class="nav-button prev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <div class="nav-button-text">
+                    <span class="nav-button-label">Back to</span>
+                    <span class="nav-button-title">Learning Hub</span>
+                </div>
+            </a>
+            <a href="contextual-adjacency.html" class="nav-button next">
+                <div class="nav-button-text">
+                    <span class="nav-button-label">Next Module</span>
+                    <span class="nav-button-title">Contextual Adjacency</span>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Smart<span>Touch</span> USA</h3>
+                <p>Since 2000, SmartTouch USA has been the trusted partner for luxury residential technology integration in the Washington DC metropolitan area.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Modules</h4>
+                <ul>
+                    <li><a href="the-pitch.html">The Pitch</a></li>
+                    <li><a href="contextual-adjacency.html">Contextual Adjacency</a></li>
+                    <li><a href="land-and-expand.html">Land & Expand</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.smarttouchusa.com" target="_blank">SmartTouchUSA.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SmartTouch USA. Learning Hub for Internal Training.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selling to Affluent Clients | Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --charcoal: #1A1A1A;
+            --charcoal-light: #2D2D2D;
+            --cream: #F7F5F0;
+            --cream-dark: #EBE8E1;
+            --text-primary: #1A1A1A;
+            --text-secondary: #5A5A5A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links li {
+            display: block;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(247, 245, 240, 0.7);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--charcoal) !important;
+            padding: 0.75rem 1.5rem !important;
+            border-radius: 2px;
+        }
+
+        .nav-cta:hover {
+            background: var(--cream) !important;
+            color: var(--charcoal) !important;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 10rem 4rem 6rem;
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(201, 169, 98, 0.2) 0%, transparent 60%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gold);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-intro {
+            font-size: 1.15rem;
+            color: rgba(247, 245, 240, 0.7);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(247, 245, 240, 0.5);
+        }
+
+        /* Modules Section */
+        .modules-section {
+            padding: 6rem 4rem;
+            background: var(--cream);
+        }
+
+        .modules-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .module-card {
+            background: white;
+            border: 1px solid rgba(201, 169, 98, 0.15);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(26, 26, 26, 0.12);
+            border-color: rgba(201, 169, 98, 0.3);
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .module-card h3 {
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+        }
+
+        .module-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-link {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .module-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover .module-link svg {
+            transform: translateX(5px);
+        }
+
+        /* Key Insight Section */
+        .insight-section {
+            padding: 6rem 4rem;
+            background: var(--charcoal);
+            position: relative;
+        }
+
+        .insight-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(201, 169, 98, 0.1) 0%, transparent 60%);
+        }
+
+        .insight-section::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+
+        .insight-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .insight-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--cream);
+            line-height: 1.5;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .insight-quote em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .insight-attribution {
+            font-size: 0.85rem;
+            color: rgba(247, 245, 240, 0.5);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Case Studies Section */
+        .cases-section {
+            padding: 6rem 4rem;
+            background: var(--cream-dark);
+        }
+
+        .cases-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .case-card {
+            background: white;
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .case-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .case-stats {
+            text-align: center;
+            padding: 2rem;
+            background: var(--charcoal);
+            position: relative;
+        }
+
+        .case-stats::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(201, 169, 98, 0.2) 0%, transparent 70%);
+        }
+
+        .case-before, .case-after {
+            position: relative;
+            z-index: 2;
+        }
+
+        .case-before {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.3);
+        }
+
+        .case-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(247, 245, 240, 0.5);
+            margin-bottom: 0.25rem;
+        }
+
+        .case-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--cream);
+        }
+
+        .case-after .case-value {
+            color: var(--gold);
+        }
+
+        .case-info h4 {
+            font-size: 1.25rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .case-industry {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .case-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Framework Overview */
+        .framework-section {
+            padding: 6rem 4rem;
+            background: var(--cream);
+        }
+
+        .framework-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .framework-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .framework-step {
+            background: white;
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            padding: 2rem;
+            text-align: center;
+            flex: 1;
+            max-width: 250px;
+            position: relative;
+        }
+
+        .framework-step::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .framework-step:last-child::after {
+            display: none;
+        }
+
+        .framework-step h4 {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .framework-step p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--cream) 100%);
+            text-align: center;
+            padding: 8rem 4rem;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 2px solid var(--charcoal);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--charcoal);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand h3 span {
+            color: var(--gold);
+        }
+
+        .footer-brand p {
+            color: rgba(247, 245, 240, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-column h4 {
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(247, 245, 240, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(247, 245, 240, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header { padding: 1rem 2rem; }
+            .hero, .modules-section, .insight-section, .framework-section, .cases-section { padding: 4rem 2rem; }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .framework-visual {
+                flex-direction: column;
+            }
+            
+            .framework-step::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -1.5rem;
+                transform: translateX(50%);
+            }
+            
+            .case-card {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">Learning <span>Hub</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="the-pitch.html">The Pitch</a></li>
+                <li><a href="contextual-adjacency.html">Context</a></li>
+                <li><a href="land-and-expand.html">Land & Expand</a></li>
+                <li><a href="#start" class="nav-cta">Start Here</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">Sales Mastery Series</span>
+            <h1>Selling to <em>Affluent</em> Clients</h1>
+            <p class="hero-intro">The top 1% are earning more than ever. Your product or service could be 10× more valuable to the right person—if only you could get in front of them. These three principles put you there.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">60%</div>
+                    <div class="stat-label">Of spending power in top 10%</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">15×</div>
+                    <div class="stat-label">Budget vs. average client</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Core principles to master</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section class="modules-section" id="start">
+        <div class="modules-content">
+            <div class="section-header">
+                <span class="section-label">The Framework</span>
+                <h2>Three Principles for Affluent Sales</h2>
+                <p>A systematic approach to attracting, serving, and growing relationships with high-net-worth clients.</p>
+            </div>
+            
+            <div class="modules-grid">
+                <a href="the-pitch.html" class="module-card">
+                    <div class="module-number">01</div>
+                    <h3>The Pitch</h3>
+                    <p>Master the six-element "Name, Same, Fame, Pain, Aim, Game" framework that rich people respect and respond to—delivered in under 45 seconds.</p>
+                    <span class="module-link">
+                        Explore Module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+                
+                <a href="contextual-adjacency.html" class="module-card">
+                    <div class="module-number">02</div>
+                    <h3>Contextual Adjacency</h3>
+                    <p>Learn the six markers that signal credibility before you even open your mouth—the technique wealthy people use but rarely name.</p>
+                    <span class="module-link">
+                        Explore Module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+                
+                <a href="land-and-expand.html" class="module-card">
+                    <div class="module-number">03</div>
+                    <h3>Land & Expand</h3>
+                    <p>Transform free engagements into major partnerships through strategic proof-building, written reviews, and the "double down or part ways" technique.</p>
+                    <span class="module-link">
+                        Explore Module
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insight -->
+    <section class="insight-section">
+        <div class="insight-content">
+            <p class="insight-quote">"The mass market is 90% of people who only have 40% of the budget—and that's coming down, not going up. We want to sell to the <em>luxury market</em>, to the affluent niche. That's where the opportunity lives."</p>
+            <p class="insight-attribution">— Core Philosophy</p>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="cases-section">
+        <div class="cases-content">
+            <div class="section-header">
+                <span class="section-label">Proof It Works</span>
+                <h2>Real Transformations</h2>
+                <p>Two examples of professionals who applied these principles to move from mass market to top of market.</p>
+            </div>
+
+            <div class="case-card">
+                <div class="case-stats">
+                    <div class="case-before">
+                        <div class="case-label">Before</div>
+                        <div class="case-value">$2K/day</div>
+                    </div>
+                    <div class="case-after">
+                        <div class="case-label">After</div>
+                        <div class="case-value">$20K/day</div>
+                    </div>
+                </div>
+                <div class="case-info">
+                    <h4>Ray Gray</h4>
+                    <div class="case-industry">Health & Safety Consulting</div>
+                    <p>Was selling to anyone with an office or sports center. Identified that food processing had big budgets and dangerous environments. Ran exclusive workshops with well-known companies. Typical client spend went from $20,000 to $400,000.</p>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-stats">
+                    <div class="case-before">
+                        <div class="case-label">Before</div>
+                        <div class="case-value">Anyone</div>
+                    </div>
+                    <div class="case-after">
+                        <div class="case-label">After</div>
+                        <div class="case-value">Big 4 Only</div>
+                    </div>
+                </div>
+                <div class="case-info">
+                    <h4>Sydney Property Specialist</h4>
+                    <div class="case-industry">Property Sourcing</div>
+                    <p>Made himself exclusively available to Big Four accounting firm employees at director level or above. Removed all other testimonials. Required 3-year commitment for 6+ properties. Ran workshops at cafes near Big Four offices. Transformed his entire business model.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework Overview -->
+    <section class="framework-section">
+        <div class="framework-content">
+            <div class="section-header">
+                <span class="section-label">The Journey</span>
+                <h2>From First Contact to Big Deals</h2>
+                <p>The path to serving affluent clients follows a deliberate progression.</p>
+            </div>
+            
+            <div class="framework-visual">
+                <div class="framework-step">
+                    <h4>Perfect Your Pitch</h4>
+                    <p>45 seconds that earn respect and cut to the point</p>
+                </div>
+                <div class="framework-step">
+                    <h4>Show Up Right</h4>
+                    <p>3-5 contextual markers that speak before you do</p>
+                </div>
+                <div class="framework-step">
+                    <h4>Land Small</h4>
+                    <p>Free proof through education, research, or a sprint</p>
+                </div>
+                <div class="framework-step">
+                    <h4>Expand Big</h4>
+                    <p>Written reviews lead to transformative partnerships</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Client Base?</h2>
+            <p>There is so much money out there. The world is just full of money. It's just in the hands of a small group of people—and now you know how to reach them.</p>
+            <a href="the-pitch.html" class="btn-primary">Begin with The Pitch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Smart<span>Touch</span> USA</h3>
+                <p>Since 2000, SmartTouch USA has been the trusted partner for luxury residential technology integration in the Washington DC metropolitan area.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Modules</h4>
+                <ul>
+                    <li><a href="the-pitch.html">The Pitch</a></li>
+                    <li><a href="contextual-adjacency.html">Contextual Adjacency</a></li>
+                    <li><a href="land-and-expand.html">Land & Expand</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.smarttouchusa.com" target="_blank">SmartTouchUSA.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SmartTouch USA. Learning Hub for Internal Training.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contextual Adjacency | Selling to Affluent Clients</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --charcoal: #1A1A1A;
+            --charcoal-light: #2D2D2D;
+            --cream: #F7F5F0;
+            --cream-dark: #EBE8E1;
+            --text-primary: #1A1A1A;
+            --text-secondary: #5A5A5A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Raleway', sans-serif; background-color: var(--cream); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: -0.02em; }
+
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(247, 245, 240, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201, 169, 98, 0.2); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--charcoal); text-decoration: none; letter-spacing: 0.05em; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links li { display: block; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s ease; display: block; padding: 0.5rem 0; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .nav-cta { background: var(--charcoal); color: var(--cream) !important; padding: 0.75rem 1.5rem !important; border-radius: 2px; }
+        .nav-cta:hover { background: var(--gold) !important; color: var(--charcoal) !important; }
+
+        .hero { min-height: 50vh; display: flex; align-items: center; padding: 10rem 4rem 4rem; background: var(--charcoal); position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(201, 169, 98, 0.15) 0%, transparent 60%); }
+        .hero::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.03; }
+        .hero-content { max-width: 700px; position: relative; z-index: 2; animation: fadeInUp 1s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-label { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; padding: 0.5rem 1rem; border: 1px solid var(--gold); }
+        .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1rem; color: var(--cream); }
+        .hero h1 em { font-style: italic; color: var(--gold); }
+        .hero-intro { font-size: 1.1rem; color: rgba(247, 245, 240, 0.7); }
+
+        .main-content { padding: 5rem 4rem; max-width: 900px; margin: 0 auto; }
+        .content-section { margin-bottom: 4rem; }
+        .content-section h2 { font-size: 1.75rem; color: var(--charcoal); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gold); }
+        .content-section h3 { font-size: 1.25rem; color: var(--charcoal); margin: 2rem 0 1rem; }
+        .content-section p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.05rem; }
+
+        .highlight-box { background: var(--charcoal); padding: 2.5rem; margin: 2rem 0; position: relative; }
+        .highlight-box::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
+        .highlight-box p { color: var(--cream); margin-bottom: 0; font-size: 1.1rem; font-style: italic; }
+        .highlight-box .attribution { color: var(--gold); font-size: 0.85rem; margin-top: 1rem; font-style: normal; text-transform: uppercase; letter-spacing: 0.1em; }
+
+        .story-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+        .story-card { background: white; border: 1px solid rgba(201, 169, 98, 0.2); padding: 2rem; position: relative; }
+        .story-card.coach-a { border-top: 4px solid var(--gold); }
+        .story-card.coach-b { border-top: 4px solid var(--text-secondary); }
+        .story-card h4 { font-size: 1.1rem; color: var(--charcoal); margin-bottom: 1rem; }
+        .story-card ul { list-style: none; margin-bottom: 1rem; }
+        .story-card li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; font-size: 0.9rem; color: var(--text-secondary); }
+        .story-card li svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; margin-top: 3px; }
+        .story-card .perception { background: var(--cream-dark); padding: 1rem; margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary); font-style: italic; }
+
+        .markers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 2rem 0; }
+        .marker-card { background: white; border: 1px solid rgba(201, 169, 98, 0.2); padding: 1.75rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .marker-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); opacity: 0; transition: opacity 0.3s ease; }
+        .marker-card:hover { box-shadow: 0 15px 40px rgba(26, 26, 26, 0.1); border-color: rgba(201, 169, 98, 0.4); }
+        .marker-card:hover::before { opacity: 1; }
+        .marker-number { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); opacity: 0.5; margin-bottom: 0.5rem; }
+        .marker-card h4 { font-size: 1rem; color: var(--charcoal); margin-bottom: 0.5rem; }
+        .marker-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0; }
+
+        .insight-box { background: var(--charcoal); padding: 3rem; margin: 3rem 0; position: relative; }
+        .insight-box::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.03; pointer-events: none; }
+        .insight-box h3 { color: var(--gold); font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; position: relative; z-index: 2; }
+        .insight-box p { color: var(--cream); font-size: 1.15rem; position: relative; z-index: 2; margin-bottom: 0; }
+
+        .checklist { background: var(--cream-dark); padding: 2rem; margin: 2rem 0; }
+        .checklist h4 { font-size: 1rem; color: var(--charcoal); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .checklist ul { list-style: none; }
+        .checklist li { display: flex; align-items: flex-start; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(201, 169, 98, 0.15); color: var(--text-secondary); }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist li svg { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+
+        .module-nav { display: flex; justify-content: space-between; padding: 3rem 0; border-top: 1px solid rgba(201, 169, 98, 0.2); margin-top: 4rem; }
+        .nav-button { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--charcoal); transition: color 0.3s ease; }
+        .nav-button:hover { color: var(--gold); }
+        .nav-button svg { width: 24px; height: 24px; }
+        .nav-button-text { display: flex; flex-direction: column; }
+        .nav-button-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); }
+        .nav-button-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+        .nav-button.next { text-align: right; }
+        .nav-button.next .nav-button-text { align-items: flex-end; }
+
+        .footer { background: var(--charcoal); color: var(--cream); padding: 4rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; }
+        .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; }
+        .footer-brand h3 span { color: var(--gold); }
+        .footer-brand p { color: rgba(247, 245, 240, 0.6); font-size: 0.9rem; line-height: 1.8; }
+        .footer-column h4 { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; color: var(--gold); }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.75rem; }
+        .footer-column a { color: rgba(247, 245, 240, 0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+        .footer-column a:hover { color: var(--gold); }
+        .footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(201, 169, 98, 0.2); text-align: center; font-size: 0.8rem; color: rgba(247, 245, 240, 0.5); }
+
+        @media (max-width: 1024px) {
+            .header { padding: 1rem 2rem; }
+            .hero { padding: 8rem 2rem 3rem; }
+            .main-content { padding: 3rem 2rem; }
+            .story-comparison, .markers-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .module-nav { flex-direction: column; gap: 2rem; }
+            .nav-button.next { text-align: left; }
+            .nav-button.next .nav-button-text { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Learning <span>Hub</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="the-pitch.html">The Pitch</a></li>
+                <li><a href="contextual-adjacency.html" class="active">Context</a></li>
+                <li><a href="land-and-expand.html">Land & Expand</a></li>
+                <li><a href="index.html" class="nav-cta">All Modules</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">Module 02</span>
+            <h1>Contextual <em>Adjacency</em></h1>
+            <p class="hero-intro">People judge you by what they see going on around you. Master the art of showing up in the right context to signal credibility before you even open your mouth.</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="content-section">
+            <h2>Why Context Is 80% of the Battle</h2>
+            <p>Most rich people don't even have the words to describe what this is, but they all use it—and it's like 80% of the battle. The technical term is <strong>contextual adjacency</strong>.</p>
+            <p>What this means is that people judge you by the people around you, the brands around you, and the physical locations where you meet them. All of that provides enormous weight to what you're saying.</p>
+            <div class="highlight-box">
+                <p>"You could have the exact same words, but said in one context it means nothing. In another context, it means everything. Context really matters."</p>
+                <div class="attribution">— Key Principle</div>
+            </div>
+            <p>Contextual adjacency is the three, four, or five markers going on around you that tell people a lot about who you are—before you've even opened your mouth.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>The Two Business Coaches</h2>
+            <p>Here's a story that illustrates this perfectly. Imagine you're going to hire one of two business coaches:</p>
+            <div class="story-comparison">
+                <div class="story-card coach-a">
+                    <h4>Business Coach A</h4>
+                    <ul>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Meets you at the cafe at Equinox Gym</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Dressed head-to-toe in Gymshark athletic wear</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Wearing an Apple fitness tracking watch</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Brings you Jim Collins' "Good to Great"</li>
+                    </ul>
+                    <div class="perception"><strong>Perception:</strong> Performance-oriented, data-driven, focused on big outcomes</div>
+                </div>
+                <div class="story-card coach-b">
+                    <h4>Business Coach B</h4>
+                    <ul>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Meets you at a crystal cafe</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Wearing Buddhist beads and flowy, robed clothing</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Android phone with a cracked screen</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Brings you "The Secret: How to Manifest Your Dreams"</li>
+                    </ul>
+                    <div class="perception"><strong>Perception:</strong> Spiritual, metaphysical, alternative approach</div>
+                </div>
+            </div>
+            <p>Neither coach has even opened their mouth. You've already made a decision based on whether you're interested in a spiritual approach or a data-driven performance approach. That's the power of contextual adjacency.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>The Six Contextual Markers</h2>
+            <p>People place huge amounts of weight based on these specific markers. You need three, four, or five of these working in your favor:</p>
+            <div class="markers-grid">
+                <div class="marker-card">
+                    <div class="marker-number">01</div>
+                    <h4>Books, Thought Leaders & Courses</h4>
+                    <p>If you show up with a book, discuss a course you've taken, or share a common thought leader you both follow—that's a powerful contextual marker.</p>
+                </div>
+                <div class="marker-card">
+                    <div class="marker-number">02</div>
+                    <h4>Educational Institutions</h4>
+                    <p>The schools and programs you've studied under carry significant weight in affluent circles and create instant common ground.</p>
+                </div>
+                <div class="marker-card">
+                    <div class="marker-number">03</div>
+                    <h4>Meeting Locations</h4>
+                    <p>Every city has locations where rich people meet—and places they never go. In London, it's Mayfair and Chelsea, at beautiful hotels, certain restaurants, and members clubs.</p>
+                </div>
+                <div class="marker-card">
+                    <div class="marker-number">04</div>
+                    <h4>Surrounding Brands</h4>
+                    <p>There's a difference between an Apple iPhone and a cracked Android. Between a crisp Polo Ralph Lauren shirt and a scrappy band t-shirt. Put thought into the brands around you.</p>
+                </div>
+                <div class="marker-card">
+                    <div class="marker-number">05</div>
+                    <h4>Shared Suppliers</h4>
+                    <p>Rich people bank at rich-people banks, use certain consultants, accountants, and lawyers. These suppliers run monthly events—get on their mailing lists.</p>
+                </div>
+                <div class="marker-card">
+                    <div class="marker-number">06</div>
+                    <h4>Mutual Contacts</h4>
+                    <p>If you have mutual friends, family members, or trusted members of their inner circle, that's a powerful strategy for strong context before you've even spoken.</p>
+                </div>
+            </div>
+            <div class="insight-box">
+                <h3>Key Observation</h3>
+                <p>Entry-level entrepreneurs almost never think about context and setting the right scene. Yet the wealthy and successful people put enormous thought into this stuff. That's not a coincidence.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>The LinkedIn & Instagram Hack</h2>
+            <p>Before any meeting, do your research. On LinkedIn or Instagram, you can already see the people you have in common, the thought leaders you both follow, mutual contacts, and brands and organizations you both engage with.</p>
+            <p>Do some digging to see if you've got those mutual contacts and mutual brands in common. Use this intelligence to strengthen your contextual position.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Action Items</h2>
+            <div class="checklist">
+                <h4>Weekly Implementation</h4>
+                <ul>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Audit your current "contextual markers"—what do they signal about you?</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Research 3-5 locations in your area where affluent clients gather</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Before every meeting, check LinkedIn for mutual connections and shared interests</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Identify which private banks and professional firms in your area host networking events</span></li>
+                </ul>
+            </div>
+            <div class="checklist">
+                <h4>Monthly Review</h4>
+                <ul>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Upgrade one contextual marker (wardrobe, meeting location, professional affiliations)</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Attend one event at a venue or organization frequented by your target clients</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Build relationships with "suppliers to the affluent" who can provide introductions</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <nav class="module-nav">
+            <a href="the-pitch.html" class="nav-button prev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <div class="nav-button-text">
+                    <span class="nav-button-label">Previous Module</span>
+                    <span class="nav-button-title">The Pitch</span>
+                </div>
+            </a>
+            <a href="land-and-expand.html" class="nav-button next">
+                <div class="nav-button-text">
+                    <span class="nav-button-label">Next Module</span>
+                    <span class="nav-button-title">Land & Expand</span>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Smart<span>Touch</span> USA</h3>
+                <p>Since 2000, SmartTouch USA has been the trusted partner for luxury residential technology integration in the Washington DC metropolitan area.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Modules</h4>
+                <ul>
+                    <li><a href="the-pitch.html">The Pitch</a></li>
+                    <li><a href="contextual-adjacency.html">Contextual Adjacency</a></li>
+                    <li><a href="land-and-expand.html">Land & Expand</a></li>
+                    <li><a href="action-items.html">Action Items</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.smarttouchusa.com" target="_blank">SmartTouchUSA.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SmartTouch USA. Learning Hub for Internal Training.</p>
+        </div>
+    </footer>
+</body>
+</html>
